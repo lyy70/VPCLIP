@@ -1,62 +1,70 @@
-VPCLIP: Visual Prior-Guided Prompt Learning for Zero-Shot Anomaly Detection
+# VPCLIP: Visual Prior-Guided Prompt Learning for Zero-Shot Anomaly Detection
 
-This repository provides the official implementation of VPCLIP, a visual prior-guided prompt learning framework for zero-shot anomaly detection (ZSAD).
+This repository contains the official implementation of **VPCLIP**, a visual prior-guided prompt learning framework for zero-shot anomaly detection (ZSAD).
 
-VPCLIP introduces two key modules:
+## Overview
 
-MGAM (Mask-Guided Attention Module): Constructs normal-aware and abnormal-aware visual contexts using region-level supervision.
+VPCLIP aims to improve zero-shot anomaly detection by incorporating region-level visual priors into prompt learning during auxiliary training.
 
-VCPR (Visual-Context Prompt Reweighting): Establishes token-level associations between visual contexts and learnable prompt tokens.
+The framework consists of two main modules:
 
-These modules guide prompt optimization during training without introducing additional modules during inference.
+- **Mask-Guided Attention Module (MGAM):** Constructs normal-aware and abnormal-aware visual contexts under region-level supervision.
+- **Visual-Context Prompt Reweighting (VCPR):** Establishes token-level associations between visual contexts and learnable prompt tokens to guide prompt optimization.
 
-Repository Structure
+Both modules are used during training and removed during inference. The optimized prompts are retained for zero-shot anomaly detection without additional inference-stage modules.
 
+## Repository Structure
+
+```text
 VPCLIP/
-├── backbone/              # Backbone models
-├── checkpoint/            # Model checkpoints
-├── generate_dataset_json/ # Dataset preparation
-├── lib/                   # Model and utility modules
-├── logger.py
-├── loss.py
-├── metrics.py
-├── prompt_ensemble.py
-├── requirements.txt
-├── train.py               # Training script
-├── train.sh               # Training launcher
-├── test.py                # Testing script
-├── test.sh                # Testing launcher
-└── utils.py
+├── generate_dataset_json/  # Dataset preparation utilities
+├── lib/                    # Core model components
+├── logger.py               # Logging utilities
+├── loss.py                 # Loss functions
+├── metrics.py              # Evaluation metrics
+├── prompt_ensemble.py      # Prompt ensemble
+├── requirements.txt        # Python dependencies
+├── train.py                # Training script
+├── train.sh                # Training launcher
+├── test.py                 # Evaluation script
+├── test.sh                 # Evaluation launcher
+├── utils.py                # Utility functions
+└── README.md
+```
 
-Installation
+## Installation
 
-Clone the repository:
+Clone this repository:
 
+```bash
 git clone https://github.com/lyy70/VPCLIP.git
 cd VPCLIP
+```
 
 Install the required dependencies:
 
+```bash
 pip install -r requirements.txt
+```
 
-Dataset Preparation
+## Dataset Preparation
 
-Prepare the datasets and pretrained backbone weights before running the experiments.
+Prepare the required datasets and pretrained model weights before training and evaluation.
 
-Please configure the corresponding dataset and checkpoint paths in the scripts.
+Dataset configurations and paths should be specified in the corresponding scripts.
 
-Usage
+## Training
 
-Training
+Configure the training settings and dataset paths in `train.sh`, then run:
 
+```bash
 bash train.sh
+```
 
-Testing
+## Evaluation
 
+Configure the evaluation settings and checkpoint paths in `test.sh`, then run:
+
+```bash
 bash test.sh
-
-Please check the script configurations before execution.
-
-Acknowledgement
-
-We thank the authors of previous works for their contributions to zero-shot anomaly detection and vision-language learning.
+```
